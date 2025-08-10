@@ -1,0 +1,24 @@
+# Ignorar imágenes y contenedores
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Carpetas generadas por Docker (volúmenes, etc.)
+data/
+tmp/
+.env
+
+# Si usas Node.js
+node_modules/
+
+# Si usas Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Archivos de configuración local
+docker-compose.override.yml
+
+# Ignorar el archivo mysql.sock
+database/mysql.sock

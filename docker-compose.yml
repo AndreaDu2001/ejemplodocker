@@ -1,0 +1,40 @@
+version: '3.7'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public:/var/www/html   # correcto para php:8.2-apache
+    networks:
+      - mynetwork
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./backend/app/templates:/app/templates
+      - ./descargas:/descargas
+    environment:
+      DATABASE_URL: mysql://user:password@db/proforma_db
+    networks:
+      - mynetwork
+    depends_on:
+      - unoconv_service
+
+  unoconv_service:
+    build: ./unoconv_service
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./descargas:/descargas
+    networks:
+      - mynetwork
+
+networks:
+  mynetwork:
+    driver: bridge
